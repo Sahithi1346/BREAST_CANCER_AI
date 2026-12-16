@@ -144,21 +144,55 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Clean Clinical Teal SVG Illustration */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="w-full max-w-xs rounded-2xl bg-gradient-to-br from-[#CCFBF1] via-[#E6F7F5] to-[#F0FDFA] p-6 border border-teal-100 flex flex-col items-center text-center space-y-3">
-                  <svg viewBox="0 0 180 140" className="w-44 h-36">
-                    <circle cx="90" cy="70" r="56" fill="#99F6E4" opacity="0.45" />
-                    <circle cx="90" cy="70" r="40" fill="#5EEAD4" opacity="0.35" />
-                    <rect x="48" y="34" width="84" height="72" rx="12" fill="#FFFFFF" stroke="#0D9488" strokeWidth="2.5" />
-                    <circle cx="90" cy="66" r="16" fill="#CCFBF1" stroke="#0D9488" strokeWidth="2.5" />
-                    <path d="M83 66L88 71L98 61" stroke="#0D9488" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                    <rect x="64" y="90" width="52" height="6" rx="3" fill="#0D9488" opacity="0.3" />
-                  </svg>
-                  <div className="text-xs font-bold text-[#0F766E]">
-                    {stats
-                      ? `${stats.total_analyses} Total Predictions Stored`
-                      : 'Deep Learning + WDBC ML Ready'}
+              {/* Live Clinical Screening Overview Card */}
+              <div className="relative z-10 lg:col-span-5">
+                <div className="w-full rounded-2xl bg-white/95 backdrop-blur p-5 border border-teal-100 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">
+                      Clinical Screening Overview
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Live
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="rounded-xl bg-[#F4FAFA] border border-teal-100 p-3">
+                      <div className="text-[11px] font-semibold text-slate-500">Total Analyses</div>
+                      <div className="text-xl font-extrabold text-[#0F172A] mt-0.5">
+                        {stats ? stats.total_analyses : 0}
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-[#F4FAFA] border border-teal-100 p-3">
+                      <div className="text-[11px] font-semibold text-slate-500">Ultrasound / Clinical</div>
+                      <div className="text-xl font-extrabold text-[#0D9488] mt-0.5">
+                        {stats ? `${stats.image_count} / ${stats.numerical_count}` : '0 / 0'}
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-emerald-50/70 border border-emerald-100 p-3">
+                      <div className="text-[11px] font-semibold text-emerald-700">Benign</div>
+                      <div className="text-xl font-extrabold text-emerald-700 mt-0.5">
+                        {stats ? stats.benign_count : 0}
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-red-50/70 border border-red-100 p-3">
+                      <div className="text-[11px] font-semibold text-red-700">Malignant</div>
+                      <div className="text-xl font-extrabold text-red-700 mt-0.5">
+                        {stats ? stats.malignant_count : 0}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-1 border-t border-teal-50 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-slate-600">Ultrasound CNN (ResNet18)</span>
+                      <span className="font-bold text-[#0F766E]">87.2% Val Acc</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-slate-600">Biopsy ML (10 Mean Features)</span>
+                      <span className="font-bold text-[#0F766E]">98.7% ROC-AUC</span>
+                    </div>
                   </div>
                 </div>
               </div>
