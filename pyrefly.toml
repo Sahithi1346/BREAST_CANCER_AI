@@ -1,0 +1,3 @@
+project-includes = ["backend/**/*.py"]
+search-path = ["."]
+site-package-path = ["C:\\Users\\Sahithi\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages"]
